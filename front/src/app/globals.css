@@ -1464,3 +1464,158 @@ body.dark-mode {
 .toggle-switch.active span {
     transform: translateX(20px);
 }
+/* =========================================================
+   HOME · TABS MINIMALISTAS
+   ========================================================= */
+
+/* Reset del padding del contenedor para pegar arriba */
+.home {
+    padding: 0 0 10px;
+}
+
+.home-tabs {
+    display: flex;
+    gap: 22px;
+
+    margin: 0 0 18px;
+    padding: 0;
+
+    border-bottom: 1px solid #e6ecf2;
+
+    background: transparent;
+}
+
+.home-tab {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin: 0 0 -1px;
+    padding: 6px 2px 10px;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    color: #94a3b8;
+
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    transition: color 0.15s ease;
+}
+
+.home-tab i {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.home-tab:hover {
+    color: #2c3e50;
+}
+
+.home-tab:focus-visible {
+    outline: none;
+    color: #3498db;
+}
+
+/* Indicador activo: línea inferior fina */
+.home-tab::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+
+    height: 2px;
+
+    border-radius: 2px;
+
+    background: #3498db;
+
+    opacity: 0;
+    transform: scaleX(0.6);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.home-tab.active {
+    color: #2c3e50;
+}
+
+.home-tab.active i {
+    color: #3498db;
+    opacity: 1;
+}
+
+.home-tab.active::after {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+/* Panel sin animación pesada, solo fade sutil */
+.home-tab-panel {
+    animation: homeTabFade 0.18s ease;
+}
+
+@keyframes homeTabFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ---------------------------------------------------------
+   Tabs · Dark mode
+   --------------------------------------------------------- */
+
+.dark-mode .home-tabs {
+    border-bottom-color: #25253f;
+}
+
+.dark-mode .home-tab {
+    color: #8888a8;
+}
+
+.dark-mode .home-tab:hover {
+    color: #f0f0ff;
+}
+
+.dark-mode .home-tab.active {
+    color: #f0f0ff;
+}
+
+.dark-mode .home-tab.active i {
+    color: #8f89ff;
+}
+
+.dark-mode .home-tab.active::after {
+    background: #6c63ff;
+}
+
+/* ---------------------------------------------------------
+   Tabs · Responsive
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .home-tabs {
+        gap: 18px;
+        margin-bottom: 14px;
+    }
+
+    .home-tab {
+        font-size: 0.78rem;
+        padding: 5px 2px 9px;
+    }
+
+    .home-tab i {
+        font-size: 0.8rem;
+    }
+}
