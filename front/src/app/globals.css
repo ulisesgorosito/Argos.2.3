@@ -1619,3 +1619,457 @@ body.dark-mode {
         font-size: 0.8rem;
     }
 }
+
+/* =========================================================
+   ESTADÍSTICAS DE LECTURA
+   ========================================================= */
+
+.stats-page {
+    padding: 5px 0 10px;
+}
+
+.stats-title {
+    position: relative;
+
+    margin: 0 0 34px;
+    padding-bottom: 14px;
+
+    color: #2c3e50;
+
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.stats-title::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 70px;
+    height: 4px;
+
+    border-radius: 4px;
+
+    background: linear-gradient(90deg, #3498db, #6c63ff);
+}
+
+/* ---------------------------------------------------------
+   Estados
+   --------------------------------------------------------- */
+
+.stats-loading,
+.stats-empty {
+    margin: 0;
+    padding: 26px 20px;
+
+    border: 1px dashed #d5dee7;
+    border-radius: 12px;
+
+    background: #f8fafc;
+    color: #7f8c8d;
+
+    font-size: 0.95rem;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ---------------------------------------------------------
+   Card contenedora (Este año / Histórico)
+   --------------------------------------------------------- */
+
+.stats-card {
+    position: relative;
+    overflow: hidden;
+
+    margin-bottom: 32px;
+
+    border: 1px solid #e6ecf2;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow: 0 2px 10px rgba(44, 62, 80, 0.06);
+
+    transition:
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.stats-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 4px;
+
+    background: linear-gradient(90deg, #3498db, #2c3e50);
+    opacity: 0.8;
+}
+
+.stats-card:hover {
+    border-color: #cfe3f5;
+    box-shadow: 0 10px 26px rgba(44, 62, 80, 0.10);
+}
+
+.stats-card-header {
+    padding: 20px 24px 16px;
+
+    border-bottom: 1px dashed #e1e8f0;
+}
+
+.stats-card-header h3 {
+    margin: 0;
+
+    color: #2c3e50;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.stats-card-body {
+    padding: 22px 24px 26px;
+}
+
+/* ---------------------------------------------------------
+   Bloques internos (periodos y rankings)
+   --------------------------------------------------------- */
+
+.stats-block {
+    margin-bottom: 26px;
+}
+
+.stats-block:last-child {
+    margin-bottom: 0;
+}
+
+.stats-block-title {
+    position: relative;
+
+    margin: 0 0 12px;
+    padding-left: 12px;
+
+    color: #94a3b8;
+
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.stats-block-title::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 50%;
+
+    width: 4px;
+    height: 14px;
+
+    border-radius: 2px;
+
+    background: linear-gradient(180deg, #3498db, #2c3e50);
+
+    transform: translateY(-50%);
+}
+
+.stats-block-empty {
+    margin: 0;
+    padding: 12px 14px;
+
+    border-radius: 8px;
+
+    background: #f8fafc;
+    color: #94a3b8;
+
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* ---------------------------------------------------------
+   Tabla de periodos
+   --------------------------------------------------------- */
+
+.stats-table {
+    margin-bottom: 0;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background: transparent;
+}
+
+.stats-table thead th {
+    padding: 10px 12px;
+
+    border-bottom: 1px solid #e6ecf2 !important;
+
+    color: #64748b;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.stats-table tbody td {
+    padding: 10px 12px;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    color: #2c3e50;
+
+    font-size: 0.9rem;
+}
+
+.stats-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.stats-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.stats-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.stats-count {
+    display: inline-block;
+
+    min-width: 34px;
+    padding: 2px 10px;
+
+    border-radius: 999px;
+
+    background: #eef6fd;
+    color: #2980b9;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* ---------------------------------------------------------
+   Ranking (autores / releídos)
+   --------------------------------------------------------- */
+
+.stats-ranking {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+    counter-reset: ranking;
+}
+
+.stats-ranking-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    border-bottom: 1px solid #f1f5f9;
+
+    counter-increment: ranking;
+
+    transition: background 0.15s ease;
+}
+
+.stats-ranking-item:last-child {
+    border-bottom: none;
+}
+
+.stats-ranking-item:hover {
+    background: #f8fafc;
+}
+
+.stats-ranking-item::before {
+    content: counter(ranking);
+
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    border-radius: 50%;
+
+    background: #eef6fd;
+    color: #2980b9;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.stats-ranking-name {
+    flex: 1;
+
+    color: #2c3e50;
+
+    font-size: 0.9rem;
+    line-height: 1.35;
+}
+
+.stats-ranking-badge {
+    flex-shrink: 0;
+
+    padding: 3px 10px;
+
+    border-radius: 999px;
+
+    background: #f1f5f9;
+    color: #64748b;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================================
+   ESTADÍSTICAS · DARK MODE
+   ========================================================= */
+
+.dark-mode .stats-title {
+    color: #f0f0ff;
+}
+
+.dark-mode .stats-title::after {
+    background: linear-gradient(90deg, #6c63ff, #3498db);
+}
+
+.dark-mode .stats-loading,
+.dark-mode .stats-empty {
+    border-color: #2f2f4d;
+    background: #15152a;
+    color: #8888a8;
+}
+
+.dark-mode .stats-card {
+    border-color: #262640;
+    background: #16162a;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.dark-mode .stats-card::before {
+    background: linear-gradient(90deg, #6c63ff, #3498db);
+}
+
+.dark-mode .stats-card:hover {
+    border-color: #3d3d6b;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.dark-mode .stats-card-header {
+    border-bottom-color: #2c2c48;
+}
+
+.dark-mode .stats-card-header h3 {
+    color: #f0f0ff;
+}
+
+.dark-mode .stats-block-title {
+    color: #8888a8;
+}
+
+.dark-mode .stats-block-title::before {
+    background: linear-gradient(180deg, #6c63ff, #3498db);
+}
+
+.dark-mode .stats-block-empty {
+    background: #1d1d33;
+    color: #8888a8;
+}
+
+.dark-mode .stats-table thead th {
+    border-bottom-color: #2c2c48 !important;
+    color: #9a9ac0;
+}
+
+.dark-mode .stats-table tbody td {
+    border-bottom-color: #24243b;
+    color: #d0d0e8;
+}
+
+.dark-mode .stats-table tbody tr:hover {
+    background: #1a1a2e;
+}
+
+.dark-mode .stats-count {
+    background: rgba(52, 152, 219, 0.18);
+    color: #7db8ff;
+}
+
+.dark-mode .stats-ranking-item {
+    border-bottom-color: #24243b;
+}
+
+.dark-mode .stats-ranking-item:hover {
+    background: #1a1a2e;
+}
+
+.dark-mode .stats-ranking-item::before {
+    background: rgba(108, 99, 255, 0.18);
+    color: #a9a3ff;
+}
+
+.dark-mode .stats-ranking-name {
+    color: #d0d0e8;
+}
+
+.dark-mode .stats-ranking-badge {
+    background: #22223a;
+    color: #9a9ac0;
+}
+
+/* =========================================================
+   ESTADÍSTICAS · RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .stats-title {
+        margin-bottom: 26px;
+        font-size: 1.6rem;
+    }
+
+    .stats-card-header {
+        padding: 16px 18px 12px;
+    }
+
+    .stats-card-header h3 {
+        font-size: 1.05rem;
+    }
+
+    .stats-card-body {
+        padding: 18px 16px 22px;
+    }
+
+    .stats-block {
+        margin-bottom: 22px;
+    }
+
+    .stats-table thead th,
+    .stats-table tbody td {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+    }
+
+    .stats-ranking-item {
+        padding: 9px 10px;
+    }
+
+    .stats-ranking-name {
+        font-size: 0.85rem;
+    }
+}

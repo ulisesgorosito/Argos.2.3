@@ -3,10 +3,12 @@
 import { useState } from "react";
 import Argos from "@/components/principal/Argos";
 import Horarios from "@/components/principal/Horario";
+import Lecturas from "@/components/principal/Lecturas";
 
 const PESTANIAS = [
     { id: "argos", label: "Argos", icon: "bi bi-binoculars-fill" },
     { id: "horarios", label: "Horarios", icon: "bi bi-calendar-week-fill" },
+    { id: "lecturas", label: "Lecturas", icon: "bi bi-book-half" },
 ];
 
 export default function Home() {
@@ -40,6 +42,7 @@ export default function Home() {
             >
                 {pestania === "argos" && <Argos />}
                 {pestania === "horarios" && <Horarios />}
+                {pestania === "lecturas" && <Lecturas />}
             </div>
         </div>
     );

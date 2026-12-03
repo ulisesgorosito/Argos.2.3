@@ -1,5 +1,216 @@
 import pool from './bd.js';
 
+export async function getEstadisticasLectura(idUsuario) {
+    try {
+        const query = `
+            WITH lecturas AS (
+                SELECT
+                    hl.id,
+                    hl.idRegistro,
+                    hl.fechaInicio,
+                    r.fechaPublicacionOriginal,
+                    r.titulo
+                FROM cuervo_biblioteca.historiales_lectura hl
+                INNER JOIN cuervo_biblioteca.registros r
+                    ON r.id = hl.idRegistro
+                WHERE hl.idUsuario = ?
+                    AND hl.leido = 1
+                    AND r.fechaPublicacionOriginal IS NOT NULL
+            ),
+            lecturas_este_anio AS (
+                SELECT *
+                FROM lecturas
+                WHERE fechaInicio >= MAKEDATE(YEAR(CURRENT_DATE), 1)
+                    AND fechaInicio < MAKEDATE(YEAR(CURRENT_DATE) + 1, 1)
+            ),
+            periodos AS (
+                SELECT
+                    'anio' AS tipo,
+                    YEAR(fechaPublicacionOriginal) AS periodo,
+                    COUNT(DISTINCT idRegistro) AS cantidad
+                FROM lecturas
+                GROUP BY YEAR(fechaPublicacionOriginal)
+
+                UNION ALL
+
+                SELECT
+                    'decada',
+                    FLOOR(YEAR(fechaPublicacionOriginal) / 10) * 10,
+                    COUNT(DISTINCT idRegistro)
+                FROM lecturas
+                GROUP BY FLOOR(YEAR(fechaPublicacionOriginal) / 10) * 10
+
+                UNION ALL
+
+                SELECT
+                    'siglo',
+                    FLOOR((YEAR(fechaPublicacionOriginal) - 1) / 100) + 1,
+                    COUNT(DISTINCT idRegistro)
+                FROM lecturas
+                GROUP BY FLOOR((YEAR(fechaPublicacionOriginal) - 1) / 100) + 1
+            ),
+            periodos_este_anio AS (
+                SELECT
+                    'anio' AS tipo,
+                    YEAR(fechaPublicacionOriginal) AS periodo,
+                    COUNT(DISTINCT idRegistro) AS cantidad
+                FROM lecturas_este_anio
+                GROUP BY YEAR(fechaPublicacionOriginal)
+
+                UNION ALL
+
+                SELECT
+                    'decada',
+                    FLOOR(YEAR(fechaPublicacionOriginal) / 10) * 10,
+                    COUNT(DISTINCT idRegistro)
+                FROM lecturas_este_anio
+                GROUP BY FLOOR(YEAR(fechaPublicacionOriginal) / 10) * 10
+
+                UNION ALL
+
+                SELECT
+                    'siglo',
+                    FLOOR((YEAR(fechaPublicacionOriginal) - 1) / 100) + 1,
+                    COUNT(DISTINCT idRegistro)
+                FROM lecturas_este_anio
+                GROUP BY FLOOR((YEAR(fechaPublicacionOriginal) - 1) / 100) + 1
+            ),
+            autores_historico AS (
+                SELECT
+                    a.id,
+                    CONCAT(a.nombre, ' ', a.apellido) AS autor,
+                    COUNT(DISTINCT l.idRegistro) AS cantidad
+                FROM lecturas l
+                INNER JOIN cuervo_biblioteca.registros_autorias ra
+                    ON ra.idRegistro = l.idRegistro
+                INNER JOIN cuervo_biblioteca.autorias a
+                    ON a.id = ra.idAutoria
+                GROUP BY a.id, a.nombre, a.apellido
+                ORDER BY cantidad DESC
+                LIMIT 10
+            ),
+            autores_este_anio AS (
+                SELECT
+                    a.id,
+                    CONCAT(a.nombre, ' ', a.apellido) AS autor,
+                    COUNT(DISTINCT l.idRegistro) AS cantidad
+                FROM lecturas_este_anio l
+                INNER JOIN cuervo_biblioteca.registros_autorias ra
+                    ON ra.idRegistro = l.idRegistro
+                INNER JOIN cuervo_biblioteca.autorias a
+                    ON a.id = ra.idAutoria
+                GROUP BY a.id, a.nombre, a.apellido
+                ORDER BY cantidad DESC
+                LIMIT 10
+            ),
+            releidos_historico AS (
+                SELECT
+                    l.idRegistro,
+                    l.titulo,
+                    COUNT(*) AS cantidad
+                FROM lecturas l
+                GROUP BY l.idRegistro, l.titulo
+                HAVING COUNT(*) > 1
+                ORDER BY cantidad DESC
+                LIMIT 10
+            ),
+            releidos_este_anio AS (
+                SELECT
+                    l.idRegistro,
+                    l.titulo,
+                    COUNT(*) AS cantidad
+                FROM lecturas_este_anio l
+                GROUP BY l.idRegistro, l.titulo
+                HAVING COUNT(*) > 1
+                ORDER BY cantidad DESC
+                LIMIT 10
+            )
+            SELECT
+                'historico' AS alcance,
+                p.tipo,
+                p.periodo,
+                p.cantidad,
+                NULL AS idRegistro,
+                NULL AS titulo,
+                NULL AS autor,
+                NULL AS cantidadRelecturas
+            FROM periodos p
+
+            UNION ALL
+
+            SELECT
+                'esteAnio',
+                p.tipo,
+                p.periodo,
+                p.cantidad,
+                NULL,
+                NULL,
+                NULL,
+                NULL
+            FROM periodos_este_anio p
+
+            UNION ALL
+
+            SELECT
+                'historico',
+                'autor',
+                NULL,
+                a.cantidad,
+                NULL,
+                NULL,
+                a.autor,
+                NULL
+            FROM autores_historico a
+
+            UNION ALL
+
+            SELECT
+                'esteAnio',
+                'autor',
+                NULL,
+                a.cantidad,
+                NULL,
+                NULL,
+                a.autor,
+                NULL
+            FROM autores_este_anio a
+
+            UNION ALL
+
+            SELECT
+                'historico',
+                'releido',
+                NULL,
+                NULL,
+                r.idRegistro,
+                r.titulo,
+                NULL,
+                r.cantidad
+            FROM releidos_historico r
+
+            UNION ALL
+
+            SELECT
+                'esteAnio',
+                'releido',
+                NULL,
+                NULL,
+                r.idRegistro,
+                r.titulo,
+                NULL,
+                r.cantidad
+            FROM releidos_este_anio r
+        `;
+
+        const [rows] = await pool.query(query, [idUsuario]);
+
+        return rows;
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
 export async function getHistorialesLectura(
     idUsuario,
     filtros,

@@ -1,8 +1,79 @@
 import {
-    deleteHistorialById, getHistorialesLectura, getHistorialLecturaById,
-    insertHistorial, updateHistorial
+    deleteHistorialById,
+    getHistorialesLectura,
+    getHistorialLecturaById,
+    getEstadisticasLectura,
+    insertHistorial,
+    updateHistorial
 } from "../models/historialesLecturasModel.js";
 import { deleteSeleccion, insertSeleccion } from "../models/seleccionesModel.js";
+
+export async function obtenerEstadisticasLectura(idUsuario) {
+    const rows = await getEstadisticasLectura(idUsuario);
+
+    const estadisticas = {
+        esteAnio: {
+            anios: [],
+            decadas: [],
+            siglos: [],
+            autores: [],
+            librosReleidos: []
+        },
+        historico: {
+            anios: [],
+            decadas: [],
+            siglos: [],
+            autores: [],
+            librosReleidos: []
+        }
+    };
+
+    for (const row of rows) {
+        const destino = row.alcance === "esteAnio"
+            ? estadisticas.esteAnio
+            : estadisticas.historico;
+
+        switch (row.tipo) {
+            case "anio":
+                destino.anios.push({
+                    anio: row.periodo,
+                    cantidad: row.cantidad
+                });
+                break;
+
+            case "decada":
+                destino.decadas.push({
+                    decada: row.periodo,
+                    cantidad: row.cantidad
+                });
+                break;
+
+            case "siglo":
+                destino.siglos.push({
+                    siglo: row.periodo,
+                    cantidad: row.cantidad
+                });
+                break;
+
+            case "autor":
+                destino.autores.push({
+                    autor: row.autor,
+                    cantidad: row.cantidad
+                });
+                break;
+
+            case "releido":
+                destino.librosReleidos.push({
+                    idRegistro: row.idRegistro,
+                    titulo: row.titulo,
+                    cantidadRelecturas: row.cantidadRelecturas
+                });
+                break;
+        }
+    }
+
+    return estadisticas;
+}
 
 export async function nuevoHistorial(obj, idUsuario) {
     try {

@@ -1,9 +1,24 @@
 const express = require('express');
-const { obtenerHistoriales, nuevoHistorial, actualizarHistorial, borrarHistorial,
-    obtenerHistorial
+const {
+    obtenerHistoriales,
+    nuevoHistorial,
+    actualizarHistorial,
+    borrarHistorial,
+    obtenerHistorial,
+    obtenerEstadisticasLectura
 } = require('../../services/historialLecturaService');
 
 const router = express.Router();
+
+router.get('/estadisticas', async (req, res) => {
+    try {
+        const estadisticas = await obtenerEstadisticasLectura(req.session.id_usuario);
+        res.json(estadisticas);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'Error al obtener las estadísticas de lectura' });
+    }
+});
 
 router.get('/', async (req, res, next) => {
     try {
