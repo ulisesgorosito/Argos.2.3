@@ -1,5 +1,6 @@
 import pool from './bd.js';
 
+
 export async function getEstadisticasLectura(idUsuario) {
     try {
         const query = `
@@ -8,14 +9,14 @@ export async function getEstadisticasLectura(idUsuario) {
                     hl.id,
                     hl.idRegistro,
                     hl.fechaInicio,
-                    r.fechaPublicacionOriginal,
+                    r.anioPublicacion,
                     r.titulo
                 FROM cuervo_biblioteca.historiales_lectura hl
                 INNER JOIN cuervo_biblioteca.registros r
                     ON r.id = hl.idRegistro
                 WHERE hl.idUsuario = ?
                     AND hl.leido = 1
-                    AND r.fechaPublicacionOriginal IS NOT NULL
+                    AND r.anioPublicacion IS NOT NULL
             ),
             lecturas_este_anio AS (
                 SELECT *
@@ -26,54 +27,66 @@ export async function getEstadisticasLectura(idUsuario) {
             periodos AS (
                 SELECT
                     'anio' AS tipo,
-                    YEAR(fechaPublicacionOriginal) AS periodo,
+                    anioPublicacion AS periodo,
                     COUNT(DISTINCT idRegistro) AS cantidad
                 FROM lecturas
-                GROUP BY YEAR(fechaPublicacionOriginal)
+                GROUP BY anioPublicacion
 
                 UNION ALL
 
                 SELECT
                     'decada',
-                    FLOOR(YEAR(fechaPublicacionOriginal) / 10) * 10,
+                    FLOOR(anioPublicacion / 10) * 10,
                     COUNT(DISTINCT idRegistro)
                 FROM lecturas
-                GROUP BY FLOOR(YEAR(fechaPublicacionOriginal) / 10) * 10
+                GROUP BY FLOOR(anioPublicacion / 10) * 10
 
                 UNION ALL
 
                 SELECT
                     'siglo',
-                    FLOOR((YEAR(fechaPublicacionOriginal) - 1) / 100) + 1,
+                    CASE
+                        WHEN anioPublicacion < 0 THEN -CEIL(ABS(anioPublicacion) / 100)
+                        ELSE CEIL(anioPublicacion / 100)
+                    END,
                     COUNT(DISTINCT idRegistro)
                 FROM lecturas
-                GROUP BY FLOOR((YEAR(fechaPublicacionOriginal) - 1) / 100) + 1
+                GROUP BY CASE
+                    WHEN anioPublicacion < 0 THEN -CEIL(ABS(anioPublicacion) / 100)
+                    ELSE CEIL(anioPublicacion / 100)
+                END
             ),
             periodos_este_anio AS (
                 SELECT
                     'anio' AS tipo,
-                    YEAR(fechaPublicacionOriginal) AS periodo,
+                    anioPublicacion AS periodo,
                     COUNT(DISTINCT idRegistro) AS cantidad
                 FROM lecturas_este_anio
-                GROUP BY YEAR(fechaPublicacionOriginal)
+                GROUP BY anioPublicacion
 
                 UNION ALL
 
                 SELECT
                     'decada',
-                    FLOOR(YEAR(fechaPublicacionOriginal) / 10) * 10,
+                    FLOOR(anioPublicacion / 10) * 10,
                     COUNT(DISTINCT idRegistro)
                 FROM lecturas_este_anio
-                GROUP BY FLOOR(YEAR(fechaPublicacionOriginal) / 10) * 10
+                GROUP BY FLOOR(anioPublicacion / 10) * 10
 
                 UNION ALL
 
                 SELECT
                     'siglo',
-                    FLOOR((YEAR(fechaPublicacionOriginal) - 1) / 100) + 1,
+                    CASE
+                        WHEN anioPublicacion < 0 THEN -CEIL(ABS(anioPublicacion) / 100)
+                        ELSE CEIL(anioPublicacion / 100)
+                    END,
                     COUNT(DISTINCT idRegistro)
                 FROM lecturas_este_anio
-                GROUP BY FLOOR((YEAR(fechaPublicacionOriginal) - 1) / 100) + 1
+                GROUP BY CASE
+                    WHEN anioPublicacion < 0 THEN -CEIL(ABS(anioPublicacion) / 100)
+                    ELSE CEIL(anioPublicacion / 100)
+                END
             ),
             autores_historico AS (
                 SELECT
@@ -211,6 +224,7 @@ export async function getEstadisticasLectura(idUsuario) {
     }
 }
 
+
 export async function getHistorialesLectura(
     idUsuario,
     filtros,
@@ -276,7 +290,7 @@ export async function getHistorialesLectura(
                 r.titulo,
                 r.subtitulo,
                 r.paginas,
-                r.fechaPublicacionOriginal,
+                r.anioPublicacion,
                 a.nombre,
                 a.apellido,
                 sl.id AS idSeleccion,

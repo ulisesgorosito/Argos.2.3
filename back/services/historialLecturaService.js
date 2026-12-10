@@ -139,9 +139,7 @@ export async function obtenerHistoriales(idUsuario, filtros, pagina, limite) {
                     registro: {
                         titulo: row.titulo,
                         subtitulo: row.subtitulo,
-                        anioPublicacionOriginal: row.fechaPublicacionOriginal
-                            ? new Date(row.fechaPublicacionOriginal).getFullYear()
-                            : null,
+                        anioPublicacion: row.anioPublicacion ?? null,
                         autorias: []
                     },
                     selecciones: [],

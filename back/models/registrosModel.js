@@ -97,7 +97,7 @@ export async function getRegistros(
                 r.titulo,
                 r.subtitulo,
                 r.paginas,
-                r.fechaPublicacionOriginal,
+                r.anioPublicacion,
                 r.fechaEdicion,
                 r.editorialRevista,
                 tr.nombre AS tipoRegistro,
@@ -127,10 +127,10 @@ export async function getRegistros(
                 GROUP BY r.id
                 ORDER BY
                     apellidoOrden,
-                    (SELECT r2.fechaPublicacionOriginal
+                    (SELECT r2.anioPublicacion
                      FROM registros r2
                      WHERE r2.id = r.id) IS NULL,
-                    (SELECT r2.fechaPublicacionOriginal
+                    (SELECT r2.anioPublicacion
                      FROM registros r2
                      WHERE r2.id = r.id),
                     r.titulo
@@ -144,8 +144,8 @@ export async function getRegistros(
             LEFT JOIN temas t ON t.id = rt.idTema
             ORDER BY
                 registrosPaginados.apellidoOrden,
-                r.fechaPublicacionOriginal IS NULL,
-                r.fechaPublicacionOriginal,
+                r.anioPublicacion IS NULL,
+                r.anioPublicacion,
                 r.titulo`;
 
         const parametros = [

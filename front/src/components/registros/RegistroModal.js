@@ -15,7 +15,7 @@ export default function RegistroModal({ registro, onClose, onSave }) {
 
     const [titulo, setTitulo] = useState("");
     const [subtitulo, setSubtitulo] = useState("");
-    const [anioPublicacionOriginal, setAnioPublicacionOriginal] = useState("");
+    const [anioPublicacion, setAnioPublicacion] = useState("");
     const [anioEdicion, setAnioEdicion] = useState("");
     const [editorialRevista, setEditorialRevista] = useState("");
     const [paginas, setPaginas] = useState("");
@@ -58,9 +58,7 @@ export default function RegistroModal({ registro, onClose, onSave }) {
 
                 setTitulo(registroCompleto.titulo || "");
                 setSubtitulo(registroCompleto.subtitulo || "");
-                setAnioPublicacionOriginal(
-                    extraerAnio(registroCompleto.fechaPublicacionOriginal)
-                );
+                setAnioPublicacion(registroCompleto.anioPublicacion ?? "");
                 setAnioEdicion(extraerAnio(registroCompleto.fechaEdicion));
                 setEditorialRevista(registroCompleto.editorialRevista || "");
                 setPaginas(registroCompleto.paginas || "");
@@ -78,7 +76,7 @@ export default function RegistroModal({ registro, onClose, onSave }) {
                 setIdsTema([]);
                 setTitulo("");
                 setSubtitulo("");
-                setAnioPublicacionOriginal("");
+                setAnioPublicacion("");
                 setAnioEdicion("");
                 setEditorialRevista("");
                 setPaginas("");
@@ -135,10 +133,7 @@ export default function RegistroModal({ registro, onClose, onSave }) {
                 idsTema,
                 titulo,
                 subtitulo: subtitulo || null,
-                // Enviamos solo el año, o el 1 de enero si el backend espera fecha
-                fechaPublicacionOriginal: anioPublicacionOriginal
-                    ? `${anioPublicacionOriginal}-01-01`
-                    : null,
+                anioPublicacion: anioPublicacion || null,
                 fechaEdicion: anioEdicion
                     ? `${anioEdicion}-01-01`
                     : null,
@@ -211,16 +206,16 @@ export default function RegistroModal({ registro, onClose, onSave }) {
                     <div className="row">
                         <div className="col-md-6">
                             <div className="form-group">
-                                <label htmlFor="anioPublicacionOriginal">
-                                    Año de publicación original
+                                <label htmlFor="anioPublicacion">
+                                    Año de publicación
                                 </label>
 
                                 <input
-                                    id="anioPublicacionOriginal"
+                                    id="anioPublicacion"
                                     type="number"
-                                    placeholder="Ej: 1984"
-                                    value={anioPublicacionOriginal}
-                                    onChange={(event) => setAnioPublicacionOriginal(event.target.value)}
+                                    placeholder="Ej: -350 o 1984"
+                                    value={anioPublicacion}
+                                    onChange={(event) => setAnioPublicacion(event.target.value)}
                                 />
                             </div>
                         </div>

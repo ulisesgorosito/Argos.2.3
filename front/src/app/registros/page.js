@@ -25,9 +25,8 @@ const columnsRegistros = [
         title: "Subtitulo"
     },
     {
-        key: "fechaPublicacionOriginal",
+        key: "anioPublicacion",
         title: "Año publicación",
-        render: fecha => extraerAnio(fecha)
     },
     {
         key: "fechaEdicion",

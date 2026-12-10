@@ -24,6 +24,7 @@ router.get('/', async (req, res, next) => {
             idsListas ? idsListas.split(",").filter(Boolean) : []
         );
 
+        console.log(response);
         res.json(response);
     } catch (error) {
         console.log(error);
