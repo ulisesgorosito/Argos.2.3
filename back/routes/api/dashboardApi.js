@@ -8,7 +8,6 @@ router.get('/', async function (req, res, next) {
         const idUsuario = req.session.id_usuario;
 
         const response = await obtenerActividadesYListas(idUsuario);
-        console.dir(response, { depth: null });
         res.json(response);
     }
     catch (error) {
