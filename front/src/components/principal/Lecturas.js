@@ -31,16 +31,18 @@ export default function Lecturas() {
         return <p className="stats-empty">No se pudieron cargar las estadísticas.</p>;
     }
 
-    const renderPeriodos = (titulo, periodos, nombre) => {
+    const renderPeriodos = (titulo, periodos, campo, etiqueta) => {
         const ordenados = [...periodos].sort((a, b) => {
-            if (nombre === "siglo") {
+            if (campo === "siglo") {
                 return Number(a.siglo) - Number(b.siglo);
             }
             return b.cantidad - a.cantidad;
         });
 
-        const formatearValor = (periodo) =>
-            nombre === "siglo" ? sigloARomano(periodo.siglo) : periodo[nombre];
+        const formatearValor = (periodo) => {
+            if (campo === "siglo") return sigloARomano(periodo.siglo);
+            return periodo[campo];
+        };
 
         return (
             <div className="stats-block">
@@ -50,16 +52,16 @@ export default function Lecturas() {
                     <p className="stats-block-empty">Sin lecturas registradas.</p>
                 ) : (
                     <div className="table-responsive">
-                        <table className="table stats-table align-middle">
+                        <table className="stats-table align-middle">
                             <thead>
                                 <tr>
-                                    <th>{nombre}</th>
+                                    <th>{etiqueta}</th>
                                     <th className="text-end">Libros leídos</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {ordenados.map(periodo => (
-                                    <tr key={periodo[nombre]}>
+                                    <tr key={periodo[campo]}>
                                         <td>{formatearValor(periodo)}</td>
                                         <td className="text-end">
                                             <span className="stats-count">{periodo.cantidad}</span>
@@ -103,21 +105,31 @@ export default function Lecturas() {
             </header>
 
             <div className="stats-card-body">
+                {/* Fila 1: conteos por año / década / siglo, uno al lado del otro */}
                 <div className="row g-4">
-                    <div className="col-lg-6">
-                        {renderPeriodos("Por año de publicación", datos.anios, "anio")}
-                        {renderPeriodos("Por década", datos.decadas, "decada")}
-                        {renderPeriodos("Por siglo", datos.siglos, "siglo")}
+                    <div className="col-md-4">
+                        {renderPeriodos("Por año de publicación", datos.anios, "anio", "Año")}
                     </div>
+                    <div className="col-md-4">
+                        {renderPeriodos("Por década", datos.decadas, "decada", "Década")}
+                    </div>
+                    <div className="col-md-4">
+                        {renderPeriodos("Por siglo", datos.siglos, "siglo", "Siglo")}
+                    </div>
+                </div>
 
-                    <div className="col-lg-6">
+                {/* Fila 2: autores y releídos debajo */}
+                <div className="row g-4 mt-1">
+                    <div className="col-md-6">
                         {renderRanking(
                             "Top 10 autores",
                             datos.autores,
                             elemento => elemento.autor,
                             elemento => `${elemento.cantidad} libros`
                         )}
+                    </div>
 
+                    <div className="col-md-6">
                         {renderRanking(
                             "Top 10 libros más releídos",
                             datos.librosReleidos,
@@ -134,8 +146,8 @@ export default function Lecturas() {
         <section className="stats-page">
             <h1 className="stats-title">Estadísticas de lectura</h1>
 
-            {renderEstadisticas("Este año", estadisticas.esteAnio)}
             {renderEstadisticas("Histórico", estadisticas.historico)}
+            {renderEstadisticas("Este año", estadisticas.esteAnio)}
         </section>
     );
 }
