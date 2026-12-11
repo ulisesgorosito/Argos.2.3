@@ -951,7 +951,7 @@ body.dark-mode {
    Título principal
    --------------------------------------------------------- */
 
-.home > h1 {
+.home>h1 {
     position: relative;
 
     margin: 0 0 34px;
@@ -964,7 +964,7 @@ body.dark-mode {
     letter-spacing: -0.5px;
 }
 
-.home > h1::after {
+.home>h1::after {
     content: "";
 
     position: absolute;
@@ -991,7 +991,7 @@ body.dark-mode {
     margin-bottom: 0;
 }
 
-.home section > h2 {
+.home section>h2 {
     position: relative;
 
     margin: 0 0 22px;
@@ -1004,7 +1004,7 @@ body.dark-mode {
     letter-spacing: -0.2px;
 }
 
-.home section > h2::before {
+.home section>h2::before {
     content: "";
 
     position: absolute;
@@ -1025,7 +1025,7 @@ body.dark-mode {
    Estado vacío
    --------------------------------------------------------- */
 
-.home section > p {
+.home section>p {
     margin: 0;
 
     padding: 26px 20px;
@@ -1095,11 +1095,9 @@ body.dark-mode {
 
     border-radius: 50%;
 
-    background: radial-gradient(
-        circle,
-        rgba(52, 152, 219, 0.16),
-        transparent 70%
-    );
+    background: radial-gradient(circle,
+            rgba(52, 152, 219, 0.16),
+            transparent 70%);
 
     opacity: 0;
 
@@ -1135,7 +1133,7 @@ body.dark-mode {
    Título de la card
    --------------------------------------------------------- */
 
-.home .card-body > h3 {
+.home .card-body>h3 {
     margin: 0 0 14px;
 
     color: #2c3e50;
@@ -1149,7 +1147,7 @@ body.dark-mode {
    Horarios → pastillas
    --------------------------------------------------------- */
 
-.home .card-body > p.text-muted.mb-1 {
+.home .card-body>p.text-muted.mb-1 {
     display: inline-block;
 
     margin: 0 6px 6px 0;
@@ -1167,15 +1165,73 @@ body.dark-mode {
     transition: background 0.2s ease;
 }
 
-.home .card:hover .card-body > p.text-muted.mb-1 {
+.home .card:hover .card-body>p.text-muted.mb-1 {
     background: #e2f0fb;
+}
+
+/* =========================================================
+   DARK MODE · CARDS GENÉRICAS (Bootstrap)
+   ========================================================= */
+
+.dark-mode .card {
+    background-color: #16162a;
+    border-color: #262640;
+    color: #e0e0f0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.dark-mode .card-header {
+    background-color: #1a1a2e !important;
+    border-bottom-color: #2c2c48;
+    color: #f0f0ff;
+}
+
+.dark-mode .card-body {
+    color: #d0d0e8;
+}
+
+.dark-mode .card-body .border {
+    background-color: #1d1d33;
+    border-color: #2c2c48 !important;
+}
+
+.dark-mode .card-body .border:hover {
+    background-color: #24243b;
+    border-color: #3d3d6b !important;
+}
+
+.dark-mode .card-body h3,
+.dark-mode .card-body h4,
+.dark-mode .card-body h5 {
+    color: #f0f0ff;
+}
+
+/* Texto muted dentro de cards */
+.dark-mode .card .text-muted {
+    color: #8888a8 !important;
+}
+
+/* Títulos de sección sueltos (h2 fuera de .home) */
+.dark-mode section>h2 {
+    color: #e8e8ff;
+}
+
+/* Estado vacío genérico */
+.dark-mode section>p.text-muted {
+    border: 1px dashed #2f2f4d;
+    border-radius: 12px;
+    background: #15152a;
+    color: #8888a8 !important;
+    padding: 26px 20px;
+    text-align: center;
+    font-style: italic;
 }
 
 /* ---------------------------------------------------------
    Contador de registros (listas)
    --------------------------------------------------------- */
 
-.home .card-body > p.text-muted:not(.mb-1):not(.mb-0) {
+.home .card-body>p.text-muted:not(.mb-1):not(.mb-0) {
     display: inline-block;
 
     margin: 0 0 14px;
@@ -1224,7 +1280,7 @@ body.dark-mode {
    Registros → lista con viñeta
    --------------------------------------------------------- */
 
-.home .card-body > p.mb-1:not(.text-muted) {
+.home .card-body>p.mb-1:not(.text-muted) {
     position: relative;
 
     margin: 0 0 7px;
@@ -1236,7 +1292,7 @@ body.dark-mode {
     line-height: 1.45;
 }
 
-.home .card-body > p.mb-1:not(.text-muted)::before {
+.home .card-body>p.mb-1:not(.text-muted)::before {
     content: "";
 
     position: absolute;
@@ -1253,7 +1309,7 @@ body.dark-mode {
     opacity: 0.65;
 }
 
-.home .card-body > p.mb-1:not(.text-muted):last-of-type {
+.home .card-body>p.mb-1:not(.text-muted):last-of-type {
     margin-bottom: 0;
 }
 
@@ -1261,7 +1317,7 @@ body.dark-mode {
    Pie de card: próximo horario / sin programar
    --------------------------------------------------------- */
 
-.home .card-body > p.mb-0 {
+.home .card-body>p.mb-0 {
     margin: 0;
     padding: 10px 14px;
 
@@ -1274,7 +1330,7 @@ body.dark-mode {
     font-weight: 600;
 }
 
-.home .card-body > p.text-muted.mb-0 {
+.home .card-body>p.text-muted.mb-0 {
     background: #f6f7f9;
     color: #94a3b8 !important;
 
@@ -1285,23 +1341,23 @@ body.dark-mode {
    HOME · DARK MODE
    ========================================================= */
 
-.dark-mode .home > h1 {
+.dark-mode .home>h1 {
     color: #f0f0ff;
 }
 
-.dark-mode .home > h1::after {
+.dark-mode .home>h1::after {
     background: linear-gradient(90deg, #6c63ff, #3498db);
 }
 
-.dark-mode .home section > h2 {
+.dark-mode .home section>h2 {
     color: #e8e8ff;
 }
 
-.dark-mode .home section > h2::before {
+.dark-mode .home section>h2::before {
     background: linear-gradient(180deg, #6c63ff, #3498db);
 }
 
-.dark-mode .home section > p {
+.dark-mode .home section>p {
     border-color: #2f2f4d;
     background: #15152a;
     color: #8888a8;
@@ -1321,11 +1377,9 @@ body.dark-mode {
 }
 
 .dark-mode .home .card::after {
-    background: radial-gradient(
-        circle,
-        rgba(108, 99, 255, 0.22),
-        transparent 70%
-    );
+    background: radial-gradient(circle,
+            rgba(108, 99, 255, 0.22),
+            transparent 70%);
 }
 
 .dark-mode .home .card:hover {
@@ -1334,24 +1388,24 @@ body.dark-mode {
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
 }
 
-.dark-mode .home .card-body > h3 {
+.dark-mode .home .card-body>h3 {
     color: #f0f0ff;
 }
 
 /* --- Pastillas de horarios --- */
 
-.dark-mode .home .card-body > p.text-muted.mb-1 {
+.dark-mode .home .card-body>p.text-muted.mb-1 {
     background: rgba(52, 152, 219, 0.15);
     color: #7db8ff !important;
 }
 
-.dark-mode .home .card:hover .card-body > p.text-muted.mb-1 {
+.dark-mode .home .card:hover .card-body>p.text-muted.mb-1 {
     background: rgba(52, 152, 219, 0.25);
 }
 
 /* --- Contador de registros --- */
 
-.dark-mode .home .card-body > p.text-muted:not(.mb-1):not(.mb-0) {
+.dark-mode .home .card-body>p.text-muted:not(.mb-1):not(.mb-0) {
     background: #22223a;
     color: #9a9ac0 !important;
 }
@@ -1370,11 +1424,11 @@ body.dark-mode {
 
 /* --- Registros --- */
 
-.dark-mode .home .card-body > p.mb-1:not(.text-muted) {
+.dark-mode .home .card-body>p.mb-1:not(.text-muted) {
     color: #c8c8e0;
 }
 
-.dark-mode .home .card-body > p.mb-1:not(.text-muted)::before {
+.dark-mode .home .card-body>p.mb-1:not(.text-muted)::before {
     background: #6c63ff;
 
     opacity: 0.85;
@@ -1382,12 +1436,12 @@ body.dark-mode {
 
 /* --- Pie de card --- */
 
-.dark-mode .home .card-body > p.mb-0 {
+.dark-mode .home .card-body>p.mb-0 {
     background: rgba(108, 99, 255, 0.14);
     color: #a9a3ff;
 }
 
-.dark-mode .home .card-body > p.text-muted.mb-0 {
+.dark-mode .home .card-body>p.text-muted.mb-0 {
     background: #1d1d33;
     color: #8888a8 !important;
 }
@@ -1398,7 +1452,7 @@ body.dark-mode {
 
 @media (max-width: 768px) {
 
-    .home > h1 {
+    .home>h1 {
         margin-bottom: 26px;
         font-size: 1.6rem;
     }
@@ -1407,7 +1461,7 @@ body.dark-mode {
         margin-bottom: 36px;
     }
 
-    .home section > h2 {
+    .home section>h2 {
         margin-bottom: 18px;
         font-size: 1.15rem;
     }
@@ -1464,6 +1518,7 @@ body.dark-mode {
 .toggle-switch.active span {
     transform: translateX(20px);
 }
+
 /* =========================================================
    HOME · TABS MINIMALISTAS
    ========================================================= */
@@ -1568,8 +1623,13 @@ body.dark-mode {
 }
 
 @keyframes homeTabFade {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 /* ---------------------------------------------------------

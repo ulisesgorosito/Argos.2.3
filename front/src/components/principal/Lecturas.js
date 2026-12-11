@@ -33,10 +33,19 @@ export default function Lecturas() {
 
     const renderPeriodos = (titulo, periodos, campo, etiqueta) => {
         const ordenados = [...periodos].sort((a, b) => {
-            if (campo === "siglo") {
-                return Number(a.siglo) - Number(b.siglo);
+            // 1° criterio: cantidad descendente
+            if (b.cantidad !== a.cantidad) {
+                return b.cantidad - a.cantidad;
             }
-            return b.cantidad - a.cantidad;
+
+            // 2° criterio: desempate por "recencia"
+            if (campo === "siglo") {
+                // Siglo mayor = más reciente
+                return Number(b.siglo) - Number(a.siglo);
+            }
+
+            // Para "anio" (o cualquier campo numérico de año)
+            return Number(b[campo]) - Number(a[campo]);
         });
 
         const formatearValor = (periodo) => {
@@ -75,7 +84,7 @@ export default function Lecturas() {
             </div>
         );
     };
-
+    
     const renderRanking = (titulo, elementos, renderNombre, renderCantidad) => (
         <div className="stats-block">
             <h4 className="stats-block-title">{titulo}</h4>
