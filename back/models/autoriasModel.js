@@ -3,25 +3,37 @@ import pool from './bd.js';
 export async function getAutorias(idUsuario, searchTerm, pagina, limite) {
     try {
         const offset = (pagina - 1) * limite;
+
+        const palabras = (searchTerm || "")
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+
+        let wherePalabras = "";
+        const params = [idUsuario];
+
+        if (palabras.length > 0) {
+            wherePalabras = " AND " + palabras
+                .map(() => "(apellido LIKE ? OR nombre LIKE ?)")
+                .join(" AND ");
+
+            palabras.forEach((palabra) => {
+                params.push(`%${palabra}%`, `%${palabra}%`);
+            });
+        }
+
         const query = `
             SELECT *
             FROM autorias
             WHERE idUsuario = ?
-            AND (
-                apellido LIKE ?
-                OR nombre LIKE ?
-            )
+            ${wherePalabras}
             ORDER BY apellido
             LIMIT ? OFFSET ?
         `;
 
-        const [rows] = await pool.query(query, [
-            idUsuario,
-            `%${searchTerm}%`,
-            `%${searchTerm}%`,
-            limite,
-            offset
-        ]);
+        params.push(limite, offset);
+
+        const [rows] = await pool.query(query, params);
 
         return rows;
     } catch (error) {
@@ -29,7 +41,6 @@ export async function getAutorias(idUsuario, searchTerm, pagina, limite) {
         throw error;
     }
 }
-
 export async function countAutorias(idUsuario, searchTerm) {
     try {
         const query = `

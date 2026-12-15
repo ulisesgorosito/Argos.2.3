@@ -1,6 +1,6 @@
 "use client";
 
-import { guardarRequest } from "@/services/apiService";
+import { guardarRequest, obtener } from "@/services/apiService";
 import { useEffect, useState } from "react";
 
 export default function AutoriaModal({ autoria, onClose, onSave }) {
@@ -9,9 +9,10 @@ export default function AutoriaModal({ autoria, onClose, onSave }) {
     const [apellido, setApellido] = useState("");
     const [fechaNacimiento, setFechaNacimiento] = useState("");
     const [fechaMuerte, setFechaMuerte] = useState("");
+    const [coincidencias, setCoincidencias] = useState([]);
 
     useEffect(() => {
-        
+
         if (autoria) {
             setNombre(autoria.nombre || "");
             setApellido(autoria.apellido || "");
@@ -23,7 +24,48 @@ export default function AutoriaModal({ autoria, onClose, onSave }) {
             setFechaNacimiento("");
             setFechaMuerte("");
         }
+
+        setCoincidencias([]);
+
     }, [autoria]);
+
+    useEffect(() => {
+        let cancelado = false;
+
+        const buscarAutorias = async () => {
+            const terminos = [apellido.trim(), nombre.trim()].filter(Boolean);
+            const searchTerm = terminos.join(" ");
+
+            if (!searchTerm) {
+                setCoincidencias([]);
+                return;
+            }
+
+            try {
+                const respuesta = await obtener(
+                    `/autorias?searchTerm=${encodeURIComponent(searchTerm)}&pagina=1`
+                );
+
+                if (!cancelado) {
+                    setCoincidencias(
+                        (respuesta.autorias || [])
+                            .filter((resultado) => resultado.id !== autoria?.id)
+                            .slice(0, 4)
+                    );
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        };
+
+        const timeout = setTimeout(buscarAutorias, 300);
+
+        return () => {
+            cancelado = true;
+            clearTimeout(timeout);
+        };
+
+    }, [nombre, apellido, autoria]);
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -43,6 +85,24 @@ export default function AutoriaModal({ autoria, onClose, onSave }) {
         onClose();
     };
 
+    const coincidenciasValidas = coincidencias
+        .map((coincidencia) => {
+            const apellidoLimpio = (coincidencia.apellido || "").trim();
+            const nombreLimpio = (coincidencia.nombre || "").trim();
+
+            if (!apellidoLimpio && !nombreLimpio) {
+                return null;
+            }
+
+            return {
+                id: coincidencia.id,
+                texto:
+                    apellidoLimpio && nombreLimpio
+                        ? `${apellidoLimpio}, ${nombreLimpio}`
+                        : apellidoLimpio || nombreLimpio
+            };
+        })
+        .filter(Boolean);
 
     return (
         <div className="modal-backdrop">
@@ -93,6 +153,27 @@ export default function AutoriaModal({ autoria, onClose, onSave }) {
                             required
                         />
                     </div>
+
+                    {coincidenciasValidas.length > 0 && (
+                        <div className="form-group">
+                            <div className="bg-warning bg-opacity-10 border border-warning rounded p-3">
+                                <div className="d-flex align-items-center gap-2 mb-2">
+                                    <i className="bi bi-exclamation-triangle text-warning"></i>
+                                    <span className="fw-semibold">
+                                        Ya existen autorías similares
+                                    </span>
+                                </div>
+
+                                <ul className="list-unstyled m-0">
+                                    {coincidenciasValidas.map((coincidencia) => (
+                                        <li key={coincidencia.id} className="py-1">
+                                            {coincidencia.texto}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    )}
 
                     <div className="form-group">
                         <label htmlFor="fecha_nacimiento">
