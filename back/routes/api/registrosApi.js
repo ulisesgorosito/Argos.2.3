@@ -1,6 +1,6 @@
 const express = require('express');
 const { deleteRegistroById } = require('../../models/registrosModel');
-const { nuevoRegistro, actualizarRegistro, obtenerRegistros, obtenerRegistro } = require('../../services/registroService');
+const { nuevoRegistro, actualizarRegistro, obtenerRegistros, obtenerRegistro, obtenerRegistroInfo } = require('../../services/registroService');
 
 const router = express.Router();
 
@@ -36,6 +36,16 @@ router.get('/:id', async (req, res, next) => {
     try {
         const idUsuario = req.session.id_usuario;
         const response = await obtenerRegistro(req.params.id, idUsuario);
+        res.json(response);
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.get('/:id/info', async (req, res, next) => {
+    try {
+        const idUsuario = req.session.id_usuario;
+        const response = await obtenerRegistroInfo(req.params.id, idUsuario);
         res.json(response);
     } catch (error) {
         next(error);

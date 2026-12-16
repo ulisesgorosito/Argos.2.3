@@ -49,6 +49,82 @@ export async function getRegistrosSimple(idUsuario) {
     }
 }
 
+export async function getRegistroInfoById(idRegistro, idUsuario) {
+    try {
+        const query = `
+            SELECT
+                r.id,
+                r.idTipoRegistro,
+                r.titulo,
+                r.subtitulo,
+                r.paginas,
+                r.anioPublicacion,
+                r.fechaEdicion,
+                r.editorialRevista,
+
+                a.id AS idAutoria,
+                a.nombre AS nombreAutoria,
+                a.apellido AS apellidoAutoria,
+
+                t.id AS idTema,
+                t.nombre AS nombreTema,
+
+                h.id AS idHistorial,
+                h.fechaInicio,
+                h.fechaFin,
+                h.paginaActual,
+                h.leido,
+                h.abandonado,
+
+                sl.id AS idSeleccion,
+                sl.titulo AS tituloSeleccion,
+                sl.primeraPagina,
+                sl.ultimaPagina,
+
+                l.id AS idLista,
+                l.nombre AS nombreLista
+
+            FROM registros r
+
+            LEFT JOIN registros_autorias ra
+                ON ra.idRegistro = r.id
+            LEFT JOIN autorias a
+                ON a.id = ra.idAutoria
+
+            LEFT JOIN registros_temas rt
+                ON rt.idRegistro = r.id
+            LEFT JOIN temas t
+                ON t.id = rt.idTema
+
+            LEFT JOIN historiales_lectura h
+                ON h.idRegistro = r.id
+                AND h.idUsuario = ?
+
+            LEFT JOIN selecciones_lectura sl
+                ON sl.idHistorialLectura = h.id
+
+            LEFT JOIN registros_listas rl
+                ON rl.idRegistro = r.id
+            LEFT JOIN listas l
+                ON l.id = rl.idLista
+
+            WHERE r.id = ?
+            AND (r.idUsuario IS NULL OR r.idUsuario = ?)
+        `;
+
+        const [rows] = await pool.query(query, [
+            idUsuario,
+            idRegistro,
+            idUsuario
+        ]);
+
+        return rows;
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
 export async function getRegistros(
     idUsuario,
     searchTerm = "",

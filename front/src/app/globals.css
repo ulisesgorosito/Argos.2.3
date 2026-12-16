@@ -2133,3 +2133,598 @@ body.dark-mode {
         font-size: 0.85rem;
     }
 }
+
+/* =========================================================
+   REGISTRO VIEW · MODAL DETALLE
+   ========================================================= */
+
+.registro-view {
+    width: 720px;
+    max-width: calc(100vw - 40px);
+    padding: 0;
+    overflow: hidden;
+}
+
+.registro-view-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 24px 26px 20px;
+
+    background: linear-gradient(135deg, #f7fbff 0%, #eef6fd 100%);
+    border-bottom: 1px solid #e6ecf2;
+}
+
+.registro-view-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 6px;
+
+    color: #3498db;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.registro-view-header h2 {
+    margin: 0 0 6px;
+
+    color: #2c3e50;
+
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+}
+
+.registro-view-subtitulo {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 0.95rem;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.registro-view-close {
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid #d1d9e0;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #64748b;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.registro-view-close:hover {
+    background: #e74c3c;
+    border-color: #e74c3c;
+    color: #ffffff;
+    transform: rotate(90deg);
+}
+
+.registro-view-body {
+    padding: 22px 26px;
+
+    max-height: calc(90vh - 200px);
+    overflow-y: auto;
+}
+
+.registro-view-section {
+    margin-bottom: 26px;
+}
+
+.registro-view-section:last-child {
+    margin-bottom: 0;
+}
+
+.registro-view-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0 0 14px;
+
+    color: #2c3e50;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.registro-view-section-title i {
+    color: #3498db;
+    font-size: 1rem;
+}
+
+.registro-view-section-title::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: linear-gradient(90deg, #e6ecf2, transparent);
+}
+
+.registro-view-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.registro-view-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 12px 14px;
+
+    border: 1px solid #e6ecf2;
+    border-radius: 10px;
+
+    background: #f8fafc;
+}
+
+.registro-view-meta-label {
+    color: #94a3b8;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.registro-view-meta-value {
+    color: #2c3e50;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.registro-view-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.registro-view-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 12px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+
+    background: #ffffff;
+    color: #475569;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.registro-view-chip i {
+    color: #3498db;
+    font-size: 0.8rem;
+}
+
+.registro-view-chip-accent {
+    background: #eef6fd;
+    border-color: #cfe3f5;
+    color: #2980b9;
+}
+
+.registro-view-empty-text {
+    margin: 0;
+
+    padding: 12px 14px;
+
+    border: 1px dashed #d5dee7;
+    border-radius: 10px;
+
+    background: #f8fafc;
+    color: #94a3b8;
+
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* Timeline historial */
+
+.registro-view-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.registro-view-historial-card {
+    padding: 16px 18px;
+
+    border: 1px solid #e6ecf2;
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    box-shadow: 0 1px 4px rgba(44, 62, 80, 0.04);
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.registro-view-historial-card:hover {
+    border-color: #cfe3f5;
+    box-shadow: 0 4px 14px rgba(44, 62, 80, 0.08);
+}
+
+.registro-view-historial-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 14px;
+}
+
+.registro-view-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 4px 12px;
+
+    border-radius: 999px;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.registro-view-estado::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+}
+
+.estado-leido {
+    background: #e8f8ef;
+    color: #1f9254;
+}
+
+.estado-leyendo {
+    background: #eef6fd;
+    color: #2980b9;
+}
+
+.estado-abandonado {
+    background: #fdf0ef;
+    color: #c0392b;
+}
+
+.registro-view-fechas {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #64748b;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.registro-view-fechas i {
+    color: #94a3b8;
+}
+
+.registro-view-historial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.registro-view-selecciones {
+    margin-top: 14px;
+
+    padding-top: 12px;
+
+    border-top: 1px dashed #e6ecf2;
+}
+
+.registro-view-selecciones-title {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #94a3b8;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.registro-view-selecciones ul {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.registro-view-selecciones li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 8px 12px;
+
+    border-radius: 8px;
+
+    background: #f8fafc;
+
+    font-size: 0.86rem;
+}
+
+.registro-view-seleccion-titulo {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.registro-view-seleccion-paginas {
+    flex-shrink: 0;
+
+    padding: 2px 10px;
+
+    border-radius: 999px;
+
+    background: #eef6fd;
+    color: #2980b9;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.registro-view-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 16px 26px;
+
+    border-top: 1px solid #e6ecf2;
+
+    background: #f8fafc;
+}
+
+.registro-view-loading,
+.registro-view-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 40px 26px;
+
+    color: #64748b;
+
+    text-align: center;
+}
+
+.registro-view-loading i {
+    font-size: 1.5rem;
+    color: #3498db;
+
+    animation: registroSpin 1s linear infinite;
+}
+
+@keyframes registroSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.registro-view-empty i {
+    font-size: 1.8rem;
+    color: #e74c3c;
+}
+
+.registro-view-empty p {
+    margin: 0;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* =========================================================
+   REGISTRO VIEW · DARK MODE
+   ========================================================= */
+
+.dark-mode .registro-view-header {
+    background: linear-gradient(135deg, #15152a 0%, #1a1a2e 100%);
+    border-bottom-color: #2a2a40;
+}
+
+.dark-mode .registro-view-eyebrow {
+    color: #8f89ff;
+}
+
+.dark-mode .registro-view-header h2 {
+    color: #f0f0ff;
+}
+
+.dark-mode .registro-view-subtitulo {
+    color: #9a9ac0;
+}
+
+.dark-mode .registro-view-close {
+    background: #1a1a2e;
+    border-color: #3a3a5a;
+    color: #c0c0e0;
+}
+
+.dark-mode .registro-view-close:hover {
+    background: #e74c3c;
+    border-color: #e74c3c;
+    color: #ffffff;
+}
+
+.dark-mode .registro-view-section-title {
+    color: #e8e8ff;
+}
+
+.dark-mode .registro-view-section-title i {
+    color: #8f89ff;
+}
+
+.dark-mode .registro-view-section-title::after {
+    background: linear-gradient(90deg, #2a2a40, transparent);
+}
+
+.dark-mode .registro-view-meta {
+    background: #1a1a2e;
+    border-color: #2a2a40;
+}
+
+.dark-mode .registro-view-meta-label {
+    color: #8888a8;
+}
+
+.dark-mode .registro-view-meta-value {
+    color: #e0e0f0;
+}
+
+.dark-mode .registro-view-chip {
+    background: #1a1a2e;
+    border-color: #3a3a5a;
+    color: #d0d0e8;
+}
+
+.dark-mode .registro-view-chip i {
+    color: #8f89ff;
+}
+
+.dark-mode .registro-view-chip-accent {
+    background: rgba(108, 99, 255, 0.15);
+    border-color: rgba(108, 99, 255, 0.35);
+    color: #a9a3ff;
+}
+
+.dark-mode .registro-view-empty-text {
+    background: #15152a;
+    border-color: #2f2f4d;
+    color: #8888a8;
+}
+
+.dark-mode .registro-view-historial-card {
+    background: #16162a;
+    border-color: #262640;
+}
+
+.dark-mode .registro-view-historial-card:hover {
+    border-color: #3d3d6b;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.dark-mode .estado-leido {
+    background: rgba(31, 146, 84, 0.18);
+    color: #6ee7a0;
+}
+
+.dark-mode .estado-leyendo {
+    background: rgba(52, 152, 219, 0.18);
+    color: #7db8ff;
+}
+
+.dark-mode .estado-abandonado {
+    background: rgba(231, 76, 60, 0.18);
+    color: #ff8b82;
+}
+
+.dark-mode .registro-view-fechas {
+    color: #9a9ac0;
+}
+
+.dark-mode .registro-view-selecciones {
+    border-top-color: #2a2a40;
+}
+
+.dark-mode .registro-view-selecciones li {
+    background: #1a1a2e;
+}
+
+.dark-mode .registro-view-seleccion-titulo {
+    color: #e0e0f0;
+}
+
+.dark-mode .registro-view-seleccion-paginas {
+    background: rgba(108, 99, 255, 0.18);
+    color: #a9a3ff;
+}
+
+.dark-mode .registro-view-footer {
+    background: #15152a;
+    border-top-color: #2a2a40;
+}
+
+.dark-mode .registro-view-loading,
+.dark-mode .registro-view-empty {
+    color: #9a9ac0;
+}
+
+/* =========================================================
+   REGISTRO VIEW · RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 640px) {
+    .registro-view-header {
+        padding: 18px 18px 16px;
+    }
+
+    .registro-view-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .registro-view-body {
+        padding: 18px;
+        max-height: calc(95vh - 180px);
+    }
+
+    .registro-view-footer {
+        padding: 14px 18px;
+    }
+
+    .registro-view-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .registro-view-historial-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}   

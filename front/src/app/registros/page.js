@@ -9,6 +9,7 @@ import TipoRegistroModal from "@/components/tiposRegistros/TipoRegistroModal";
 
 import { extraerAnio } from "@/utils/dateUtil";
 import RegistroFiltro from "@/components/registros/RegistroFiltro";
+import RegistroView from "@/components/registros/RegistroView";
 
 const columnsRegistros = [
     {
@@ -79,6 +80,8 @@ export default function RegistrosPage() {
         idsTiposRegistros: [],
         idsListas: []
     });
+
+    const [registroVisualizado, setRegistroVisualizado] = useState(null);
 
     const cargarRegistros = async () => {
         try {
@@ -190,6 +193,10 @@ export default function RegistrosPage() {
         return tipoRegistro.idUsuario !== null;
     };
 
+    const handleVer = (registro) => {
+        setRegistroVisualizado(registro.id);
+    };
+
     return (
         <div className="crud-page">
 
@@ -257,6 +264,7 @@ export default function RegistrosPage() {
                 pagina={pagina}
                 totalPaginas={totalPaginas}
                 onPageChange={setPagina}
+                onView={seccion === "registros" ? handleVer : undefined}
             />
 
             {modalAbierto && seccion === "registros" && (
@@ -280,6 +288,13 @@ export default function RegistrosPage() {
                     autoria={elemento}
                     onClose={() => setModalAbierto(false)}
                     onSave={onSave}
+                />
+            )}
+
+            {registroVisualizado && (
+                <RegistroView
+                    idRegistro={registroVisualizado}
+                    onClose={() => setRegistroVisualizado(null)}
                 />
             )}
 

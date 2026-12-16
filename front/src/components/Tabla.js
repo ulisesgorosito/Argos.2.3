@@ -5,6 +5,7 @@ export function Tabla({
     columns,
     onEdit,
     onDelete,
+    onView,
     canModify,
     pagina = 1,
     totalPaginas = 1,
@@ -51,6 +52,17 @@ export function Tabla({
                                     );
                                 })}
                                 <td className="actions">
+                                    {onView && (
+                                        <button
+                                            type="button"
+                                            className="btn-action"
+                                            title="Ver información"
+                                            onClick={() => onView(row)}
+                                        >
+                                            <i className="bi bi-eye"></i>
+                                        </button>
+                                    )}
+
                                     {(!canModify || canModify(row)) && (
                                         <>
                                             <button

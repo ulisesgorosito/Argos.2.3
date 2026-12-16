@@ -1,7 +1,8 @@
 import {
     deleteRegistroAutorias, deleteRegistroListas, deleteRegistroTemas, getRegistroById,
     getRegistros, insertRegistro, insertRegistroAutoria, insertRegistroLista,
-    insertRegistroTema, updateRegistro, getRegistrosSimple, countRegistros
+    insertRegistroTema, updateRegistro, getRegistrosSimple, countRegistros,
+    getRegistroInfoById
 } from "../models/registrosModel.js";
 import { randomUUID } from "crypto";
 
@@ -243,6 +244,128 @@ export async function obtenerRegistro(idRegistro, idUsuario) {
             });
         }
     }
+
+    return registro;
+}
+
+export async function obtenerRegistroInfo(idRegistro, idUsuario) {
+    const rows = await getRegistroInfoById(idRegistro, idUsuario);
+
+    if (rows.length === 0) {
+        return null;
+    }
+
+    const registro = {
+        id: rows[0].id,
+        idTipoRegistro: rows[0].idTipoRegistro,
+        titulo: rows[0].titulo,
+        subtitulo: rows[0].subtitulo,
+        paginas: rows[0].paginas,
+        anioPublicacion: rows[0].anioPublicacion,
+        fechaEdicion: rows[0].fechaEdicion,
+        editorialRevista: rows[0].editorialRevista,
+        autorias: [],
+        temas: [],
+        listas: [],
+        historialLectura: []
+    };
+
+    for (const row of rows) {
+        if (
+            row.idAutoria &&
+            !registro.autorias.some(autoria => autoria.id === row.idAutoria)
+        ) {
+            registro.autorias.push({
+                id: row.idAutoria,
+                nombre: row.nombreAutoria,
+                apellido: row.apellidoAutoria
+            });
+        }
+
+        if (
+            row.idTema &&
+            !registro.temas.some(tema => tema.id === row.idTema)
+        ) {
+            registro.temas.push({
+                id: row.idTema,
+                nombre: row.nombreTema
+            });
+        }
+
+        if (
+            row.idLista &&
+            !registro.listas.some(lista => lista.id === row.idLista)
+        ) {
+            registro.listas.push({
+                id: row.idLista,
+                nombre: row.nombreLista
+            });
+        }
+
+        if (
+            row.idHistorial &&
+            !registro.historialLectura.some(historial => historial.id === row.idHistorial)
+        ) {
+            registro.historialLectura.push({
+                id: row.idHistorial,
+                fechaInicio: row.fechaInicio,
+                fechaFin: row.fechaFin,
+                paginaActual: row.paginaActual,
+                leido: row.leido,
+                abandonado: row.abandonado,
+                selecciones: []
+            });
+        }
+
+        if (row.idSeleccion && row.idHistorial) {
+            const historial = registro.historialLectura.find(
+                historial => historial.id === row.idHistorial
+            );
+
+            if (
+                historial &&
+                !historial.selecciones.some(seleccion => seleccion.id === row.idSeleccion)
+            ) {
+                historial.selecciones.push({
+                    id: row.idSeleccion,
+                    titulo: row.tituloSeleccion,
+                    primeraPagina: row.primeraPagina,
+                    ultimaPagina: row.ultimaPagina
+                });
+            }
+        }
+    }
+
+    // Autorías: por apellido y, como desempate, por nombre
+    registro.autorias.sort((a, b) => {
+        const apellido = (a.apellido || "").localeCompare(b.apellido || "", "es", { sensitivity: "base" });
+        if (apellido !== 0) return apellido;
+        return (a.nombre || "").localeCompare(b.nombre || "", "es", { sensitivity: "base" });
+    });
+
+    // Temas: alfabéticamente
+    registro.temas.sort((a, b) =>
+        (a.nombre || "").localeCompare(b.nombre || "", "es", { sensitivity: "base" })
+    );
+
+    // Listas: alfabéticamente
+    registro.listas.sort((a, b) =>
+        (a.nombre || "").localeCompare(b.nombre || "", "es", { sensitivity: "base" })
+    );
+
+    // Historial: más nuevo primero por fechaInicio
+    registro.historialLectura.sort((a, b) => {
+        const fa = a.fechaInicio ? new Date(a.fechaInicio).getTime() : 0;
+        const fb = b.fechaInicio ? new Date(b.fechaInicio).getTime() : 0;
+        return fb - fa;
+    });
+
+    // Selecciones de cada historial: por página inicial
+    registro.historialLectura.forEach(historial => {
+        historial.selecciones.sort(
+            (a, b) => (a.primeraPagina ?? 0) - (b.primeraPagina ?? 0)
+        );
+    });
 
     return registro;
 }
