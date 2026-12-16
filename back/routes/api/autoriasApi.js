@@ -1,5 +1,5 @@
 const express = require('express');
-const { obtenerAutorias } = require('../../services/autoriaService');
+const { obtenerAutorias, obtenerAutoriaInfo } = require('../../services/autoriaService');
 const {
     insertAutoria,
     updateAutoria,
@@ -12,7 +12,7 @@ router.get('/', async function (req, res, next) {
     try {
         const idUsuario = req.session.id_usuario;
 
-         const {
+        const {
             searchTerm = "",
             pagina = 1,
         } = req.query;
@@ -82,6 +82,16 @@ router.delete('/:id', async function (req, res, next) {
     }
     catch (error) {
         console.log(error);
+        next(error);
+    }
+});
+
+router.get('/:id/info', async (req, res, next) => {
+    try {
+        const idUsuario = req.session.id_usuario;
+        const response = await obtenerAutoriaInfo(req.params.id, idUsuario);
+        res.json(response);
+    } catch (error) {
         next(error);
     }
 });

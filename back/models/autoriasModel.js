@@ -125,3 +125,51 @@ export async function deleteAutoriaById(idAutoria) {
     }
 }
 
+export async function getAutoriaInfoById(idAutoria, idUsuario) {
+    try {
+        const query = `
+            SELECT
+                a.id,
+                a.nombre,
+                a.apellido,
+                a.fecha_nacimiento,
+                a.fecha_muerte,
+
+                r.id AS idRegistro,
+                r.titulo AS tituloRegistro,
+                r.subtitulo AS subtituloRegistro,
+                r.anioPublicacion,
+                r.fechaEdicion,
+                r.editorialRevista,
+                r.idTipoRegistro
+
+            FROM autorias a
+
+            LEFT JOIN registros_autorias ra
+                ON ra.idAutoria = a.id
+
+            LEFT JOIN registros r
+                ON r.id = ra.idRegistro
+                AND (r.idUsuario IS NULL OR r.idUsuario = ?)
+
+            WHERE a.id = ?
+            AND (a.idUsuario IS NULL OR a.idUsuario = ?)
+
+            ORDER BY
+                r.anioPublicacion IS NULL,
+                r.anioPublicacion,
+                r.titulo
+        `;
+
+        const [rows] = await pool.query(query, [
+            idUsuario,
+            idAutoria,
+            idUsuario
+        ]);
+
+        return rows;
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}

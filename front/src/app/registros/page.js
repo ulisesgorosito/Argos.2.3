@@ -10,6 +10,7 @@ import TipoRegistroModal from "@/components/tiposRegistros/TipoRegistroModal";
 import { extraerAnio } from "@/utils/dateUtil";
 import RegistroFiltro from "@/components/registros/RegistroFiltro";
 import RegistroView from "@/components/registros/RegistroView";
+import AutoriaView from "@/components/autorias/AutoriaView";
 
 const columnsRegistros = [
     {
@@ -82,6 +83,7 @@ export default function RegistrosPage() {
     });
 
     const [registroVisualizado, setRegistroVisualizado] = useState(null);
+    const [autoriaVisualizada, setAutoriaVisualizada] = useState(null);
 
     const cargarRegistros = async () => {
         try {
@@ -197,6 +199,10 @@ export default function RegistrosPage() {
         setRegistroVisualizado(registro.id);
     };
 
+    const handleVerAutoria = (autoria) => {
+        setAutoriaVisualizada(autoria.id);
+    };
+
     return (
         <div className="crud-page">
 
@@ -264,7 +270,13 @@ export default function RegistrosPage() {
                 pagina={pagina}
                 totalPaginas={totalPaginas}
                 onPageChange={setPagina}
-                onView={seccion === "registros" ? handleVer : undefined}
+                onView={
+                    seccion === "registros"
+                        ? handleVer
+                        : seccion === "autorias"
+                            ? handleVerAutoria
+                            : undefined
+                }
             />
 
             {modalAbierto && seccion === "registros" && (
@@ -295,6 +307,13 @@ export default function RegistrosPage() {
                 <RegistroView
                     idRegistro={registroVisualizado}
                     onClose={() => setRegistroVisualizado(null)}
+                />
+            )}
+
+            {autoriaVisualizada && (
+                <AutoriaView
+                    idAutoria={autoriaVisualizada}
+                    onClose={() => setAutoriaVisualizada(null)}
                 />
             )}
 
