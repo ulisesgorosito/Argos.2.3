@@ -20,9 +20,9 @@ export async function actualizarLista(obj, idLista, idUsuario) {
     }
 }
 
-export async function obtenerListas(idUsuario) {
+export async function obtenerListas(idUsuario, searchTerm) {
     try {
-        const rows = await getListas(idUsuario);
+        const rows = await getListas(idUsuario, searchTerm);
         return rows;
     } catch (error) {
         console.log(error);

@@ -5,8 +5,13 @@ const router = express.Router();
 
 router.get('/', async (req, res, next) => {
     try {
+          const {
+            searchTerm = "",
+        } = req.query;
+
+
         const idUsuario = req.session.id_usuario;
-        const response = await obtenerListas(idUsuario);
+        const response = await obtenerListas(idUsuario, searchTerm);
         res.json(response);
     } catch (error) {
         next(error);

@@ -1,3 +1,4 @@
+
 "use client";
 
 import ListaModal from "@/components/listas/ListaModal";
@@ -18,6 +19,7 @@ export default function ListasPage() {
     const [modalAbierto, setModalAbierto] = useState(false);
     const [cargandoRegistros, setCargandoRegistros] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
+    const [searchTermListas, setSearchTermListas] = useState("");
     const [searchTermDropdown, setSearchTermDropdown] = useState("");
     const [dropdownAbierto, setDropdownAbierto] = useState(false);
     const [hayCambios, setHayCambios] = useState(false);
@@ -25,9 +27,15 @@ export default function ListasPage() {
 
     const dropdownRef = useRef(null);
 
-    const cargarListas = async () => {
-        const listas = await obtener("/listas");
-        setListas(listas);
+    const cargarListas = async (search = "") => {
+        try {
+            const parametros = new URLSearchParams({ searchTerm: search });
+            const listas = await obtener(`/listas?${parametros}`);
+            setListas(listas);
+        } catch (error) {
+            console.error(error);
+            setListas([]);
+        }
     };
 
     const cargarTemas = async () => {
@@ -89,6 +97,14 @@ export default function ListasPage() {
         cargarRegistrosDropdown();
     }, []);
 
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            cargarListas(searchTermListas);
+        }, 300);
+
+        return () => clearTimeout(timer);
+    }, [searchTermListas]);
+
     // Lista: reacciona a searchTerm e idsTemas (con debounce)
     useEffect(() => {
         if (!lista?.id) return;
@@ -123,7 +139,7 @@ export default function ListasPage() {
     };
 
     const onSaveLista = async () => {
-        await cargarListas();
+        await cargarListas(searchTermListas);
         setModalAbierto(false);
     };
 
@@ -141,7 +157,7 @@ export default function ListasPage() {
             setHayCambios(false);
         }
 
-        await cargarListas();
+        await cargarListas(searchTermListas);
     };
 
     const handleSeleccionarLista = (element) => {
@@ -220,7 +236,7 @@ export default function ListasPage() {
             "PUT"
         );
 
-        await cargarListas();
+        await cargarListas(searchTermListas);
     };
 
     // Filtrado en cliente del dropdown (el endpoint no acepta parámetros)
@@ -255,12 +271,25 @@ export default function ListasPage() {
                     </button>
                 </div>
 
+                <div className="input-group mb-3">
+                    <span className="input-group-text">
+                        <i className="bi bi-search"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Buscar listas..."
+                        value={searchTermListas}
+                        onChange={event => setSearchTermListas(event.target.value)}
+                    />
+                </div>
+
                 <div className="list-group">
                     {listas.map(element => (
                         <div
                             key={element.id}
-                            className={`list-group-item list-group-item-action ${lista?.id === element.id ? "active" : ""
-                                }`}
+                            className={`list-group-item list-group-item-action ${lista?.id === element.id ? "active" : ""}`}
                             style={{ cursor: "pointer" }}
                             onClick={() => handleSeleccionarLista(element)}
                         >
@@ -298,8 +327,7 @@ export default function ListasPage() {
                                         className="btn btn-sm btn-outline-warning"
                                         onClick={() => handleToggleFavorita(element)}
                                     >
-                                        <i className={`bi ${element.favorita ? "bi-star-fill" : "bi-star"
-                                            }`}></i>
+                                        <i className={`bi ${element.favorita ? "bi-star-fill" : "bi-star"}`}></i>
                                     </button>
 
                                     <button
@@ -321,51 +349,58 @@ export default function ListasPage() {
                             </div>
                         </div>
                     ))}
+
+                    {listas.length === 0 && (
+                        <div className="text-muted p-2">
+                            No se encontraron listas.
+                        </div>
+                    )}
                 </div>
             </div>
 
             <div className="col-md-8">
                 {lista ? (
-                    <><div className="d-flex justify-content-between align-items-start mb-3">
-                        <div>
-                            <h2 className="m-0">
-                                {lista.nombre}
-                            </h2>
+                    <>
+                        <div className="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h2 className="m-0">
+                                    {lista.nombre}
+                                </h2>
 
-                            {lista.descripcion && (
-                                <div className="text-muted mt-1">
-                                    {lista.descripcion.length <= 150 ? (
-                                        lista.descripcion
-                                    ) : (
-                                        <>
-                                            {descripcionExpandida
-                                                ? lista.descripcion
-                                                : `${lista.descripcion.substring(0, 150).trimEnd()}...`}
+                                {lista.descripcion && (
+                                    <div className="text-muted mt-1">
+                                        {lista.descripcion.length <= 150 ? (
+                                            lista.descripcion
+                                        ) : (
+                                            <>
+                                                {descripcionExpandida
+                                                    ? lista.descripcion
+                                                    : `${lista.descripcion.substring(0, 150).trimEnd()}...`}
 
-                                            <button
-                                                type="button"
-                                                className="btn btn-link btn-sm p-0 ms-1 align-baseline"
-                                                onClick={() => setDescripcionExpandida(v => !v)}
-                                            >
-                                                {descripcionExpandida ? "Ver menos" : "Ver más"}
-                                            </button>
-                                        </>
-                                    )}
-                                </div>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-link btn-sm p-0 ms-1 align-baseline"
+                                                    onClick={() => setDescripcionExpandida(v => !v)}
+                                                >
+                                                    {descripcionExpandida ? "Ver menos" : "Ver más"}
+                                                </button>
+                                            </>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+
+                            {hayCambios && (
+                                <button
+                                    type="button"
+                                    className="btn btn-success flex-shrink-0 ms-3"
+                                    onClick={handleGuardarRegistros}
+                                >
+                                    <i className="bi bi-save me-1"></i>
+                                    Guardar
+                                </button>
                             )}
                         </div>
-
-                        {hayCambios && (
-                            <button
-                                type="button"
-                                className="btn btn-success flex-shrink-0 ms-3"
-                                onClick={handleGuardarRegistros}
-                            >
-                                <i className="bi bi-save me-1"></i>
-                                Guardar
-                            </button>
-                        )}
-                    </div>
 
                         <div className="mb-3" ref={dropdownRef}>
                             <div className="position-relative">

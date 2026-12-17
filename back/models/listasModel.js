@@ -1,7 +1,26 @@
 import pool from './bd.js';
 
-export async function getListas(idUsuario) {
+
+export async function getListas(idUsuario, searchTerm) {
     try {
+        const palabras = (searchTerm || "")
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+
+        let wherePalabras = "";
+        const params = [idUsuario];
+
+        if (palabras.length > 0) {
+            wherePalabras = " AND " + palabras
+                .map(() => "(l.descripcion LIKE ? OR l.nombre LIKE ?)")
+                .join(" AND ");
+
+            palabras.forEach((palabra) => {
+                params.push(`%${palabra}%`, `%${palabra}%`);
+            });
+        }
+
         const query = `
             SELECT
                 l.id,
@@ -11,12 +30,12 @@ export async function getListas(idUsuario) {
                 COUNT(rl.id) AS cantidadRegistros
             FROM listas l
             LEFT JOIN registros_listas rl ON rl.idLista = l.id
-            WHERE l.idUsuario = ?
+            WHERE l.idUsuario = ? ${wherePalabras}
             GROUP BY l.id
             ORDER BY l.favorita DESC, l.nombre
         `;
 
-        const [rows] = await pool.query(query, [idUsuario]);
+        const [rows] = await pool.query(query, params);
         return rows;
     } catch (error) {
         console.log(error);
