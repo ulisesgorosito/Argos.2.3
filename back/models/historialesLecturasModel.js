@@ -1,6 +1,7 @@
 import pool from './bd.js';
 
 
+
 export async function getEstadisticasLectura(idUsuario) {
     try {
         const query = `
@@ -25,68 +26,98 @@ export async function getEstadisticasLectura(idUsuario) {
                     AND fechaInicio < MAKEDATE(YEAR(CURRENT_DATE) + 1, 1)
             ),
             periodos AS (
-                SELECT
-                    'anio' AS tipo,
-                    anioPublicacion AS periodo,
-                    COUNT(DISTINCT idRegistro) AS cantidad
-                FROM lecturas
-                GROUP BY anioPublicacion
+                SELECT *
+                FROM (
+                    SELECT
+                        'anio' AS tipo,
+                        anioPublicacion AS periodo,
+                        COUNT(DISTINCT idRegistro) AS cantidad
+                    FROM lecturas
+                    GROUP BY anioPublicacion
+                    ORDER BY cantidad DESC
+                    LIMIT 10
+                ) anios
 
                 UNION ALL
 
-                SELECT
-                    'decada',
-                    FLOOR(anioPublicacion / 10) * 10,
-                    COUNT(DISTINCT idRegistro)
-                FROM lecturas
-                GROUP BY FLOOR(anioPublicacion / 10) * 10
+                SELECT *
+                FROM (
+                    SELECT
+                        'decada' AS tipo,
+                        FLOOR(anioPublicacion / 10) * 10 AS periodo,
+                        COUNT(DISTINCT idRegistro) AS cantidad
+                    FROM lecturas
+                    GROUP BY FLOOR(anioPublicacion / 10) * 10
+                    ORDER BY cantidad DESC
+                    LIMIT 10
+                ) decadas
 
                 UNION ALL
 
-                SELECT
-                    'siglo',
-                    CASE
+                SELECT *
+                FROM (
+                    SELECT
+                        'siglo' AS tipo,
+                        CASE
+                            WHEN anioPublicacion < 0 THEN -CEIL(ABS(anioPublicacion) / 100)
+                            ELSE CEIL(anioPublicacion / 100)
+                        END AS periodo,
+                        COUNT(DISTINCT idRegistro) AS cantidad
+                    FROM lecturas
+                    GROUP BY CASE
                         WHEN anioPublicacion < 0 THEN -CEIL(ABS(anioPublicacion) / 100)
                         ELSE CEIL(anioPublicacion / 100)
-                    END,
-                    COUNT(DISTINCT idRegistro)
-                FROM lecturas
-                GROUP BY CASE
-                    WHEN anioPublicacion < 0 THEN -CEIL(ABS(anioPublicacion) / 100)
-                    ELSE CEIL(anioPublicacion / 100)
-                END
+                    END
+                    ORDER BY cantidad DESC
+                    LIMIT 10
+                ) siglos
             ),
             periodos_este_anio AS (
-                SELECT
-                    'anio' AS tipo,
-                    anioPublicacion AS periodo,
-                    COUNT(DISTINCT idRegistro) AS cantidad
-                FROM lecturas_este_anio
-                GROUP BY anioPublicacion
+                SELECT *
+                FROM (
+                    SELECT
+                        'anio' AS tipo,
+                        anioPublicacion AS periodo,
+                        COUNT(DISTINCT idRegistro) AS cantidad
+                    FROM lecturas_este_anio
+                    GROUP BY anioPublicacion
+                    ORDER BY cantidad DESC
+                    LIMIT 10
+                ) anios
 
                 UNION ALL
 
-                SELECT
-                    'decada',
-                    FLOOR(anioPublicacion / 10) * 10,
-                    COUNT(DISTINCT idRegistro)
-                FROM lecturas_este_anio
-                GROUP BY FLOOR(anioPublicacion / 10) * 10
+                SELECT *
+                FROM (
+                    SELECT
+                        'decada' AS tipo,
+                        FLOOR(anioPublicacion / 10) * 10 AS periodo,
+                        COUNT(DISTINCT idRegistro) AS cantidad
+                    FROM lecturas_este_anio
+                    GROUP BY FLOOR(anioPublicacion / 10) * 10
+                    ORDER BY cantidad DESC
+                    LIMIT 10
+                ) decadas
 
                 UNION ALL
 
-                SELECT
-                    'siglo',
-                    CASE
+                SELECT *
+                FROM (
+                    SELECT
+                        'siglo' AS tipo,
+                        CASE
+                            WHEN anioPublicacion < 0 THEN -CEIL(ABS(anioPublicacion) / 100)
+                            ELSE CEIL(anioPublicacion / 100)
+                        END AS periodo,
+                        COUNT(DISTINCT idRegistro) AS cantidad
+                    FROM lecturas_este_anio
+                    GROUP BY CASE
                         WHEN anioPublicacion < 0 THEN -CEIL(ABS(anioPublicacion) / 100)
                         ELSE CEIL(anioPublicacion / 100)
-                    END,
-                    COUNT(DISTINCT idRegistro)
-                FROM lecturas_este_anio
-                GROUP BY CASE
-                    WHEN anioPublicacion < 0 THEN -CEIL(ABS(anioPublicacion) / 100)
-                    ELSE CEIL(anioPublicacion / 100)
-                END
+                    END
+                    ORDER BY cantidad DESC
+                    LIMIT 10
+                ) siglos
             ),
             autores_historico AS (
                 SELECT
@@ -223,6 +254,7 @@ export async function getEstadisticasLectura(idUsuario) {
         throw error;
     }
 }
+
 
 
 export async function getHistorialesLectura(

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -33,18 +34,14 @@ export default function Lecturas() {
 
     const renderPeriodos = (titulo, periodos, campo, etiqueta) => {
         const ordenados = [...periodos].sort((a, b) => {
-            // 1° criterio: cantidad descendente
             if (b.cantidad !== a.cantidad) {
                 return b.cantidad - a.cantidad;
             }
 
-            // 2° criterio: desempate por "recencia"
             if (campo === "siglo") {
-                // Siglo mayor = más reciente
                 return Number(b.siglo) - Number(a.siglo);
             }
 
-            // Para "anio" (o cualquier campo numérico de año)
             return Number(b[campo]) - Number(a[campo]);
         });
 
@@ -84,7 +81,7 @@ export default function Lecturas() {
             </div>
         );
     };
-    
+
     const renderRanking = (titulo, elementos, renderNombre, renderCantidad) => (
         <div className="stats-block">
             <h4 className="stats-block-title">{titulo}</h4>
@@ -114,21 +111,8 @@ export default function Lecturas() {
             </header>
 
             <div className="stats-card-body">
-                {/* Fila 1: conteos por año / década / siglo, uno al lado del otro */}
+                {/* Fila 1: autores y libros más releídos */}
                 <div className="row g-4">
-                    <div className="col-md-4">
-                        {renderPeriodos("Por año de publicación", datos.anios, "anio", "Año")}
-                    </div>
-                    <div className="col-md-4">
-                        {renderPeriodos("Por década", datos.decadas, "decada", "Década")}
-                    </div>
-                    <div className="col-md-4">
-                        {renderPeriodos("Por siglo", datos.siglos, "siglo", "Siglo")}
-                    </div>
-                </div>
-
-                {/* Fila 2: autores y releídos debajo */}
-                <div className="row g-4 mt-1">
                     <div className="col-md-6">
                         {renderRanking(
                             "Top 10 autores",
@@ -145,6 +129,21 @@ export default function Lecturas() {
                             elemento => elemento.titulo,
                             elemento => `${elemento.cantidadRelecturas} lecturas`
                         )}
+                    </div>
+                </div>
+
+                {/* Fila 2: años, décadas y siglos */}
+                <div className="row g-4 mt-1">
+                    <div className="col-md-4">
+                        {renderPeriodos("Por año de publicación", datos.anios, "anio", "Año")}
+                    </div>
+
+                    <div className="col-md-4">
+                        {renderPeriodos("Por década", datos.decadas, "decada", "Década")}
+                    </div>
+
+                    <div className="col-md-4">
+                        {renderPeriodos("Por siglo", datos.siglos, "siglo", "Siglo")}
                     </div>
                 </div>
             </div>

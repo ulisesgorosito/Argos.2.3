@@ -368,7 +368,7 @@ export default function ListasPage() {
                                 </h2>
 
                                 {lista.descripcion && (
-                                    <div className="text-muted mt-1">
+                                    <div className="text-muted mt-1" style={{ whiteSpace: "pre-wrap" }}>
                                         {lista.descripcion.length <= 150 ? (
                                             lista.descripcion
                                         ) : (
